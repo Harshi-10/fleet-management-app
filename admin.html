@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fleet App - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Fleet Manager</div>
+        <div class="filters">
+           <label>
+             <select id= "filterCategory">
+               <option value="all">All</option>
+               <option value="Auto">Auto</option>
+               <option value="Car">Car</option>
+               <option value="Truck">Truck</option>
+               <option value="Bus">Bus</option>
+             </select>
+           </label>
+
+            <label>
+                Availability:
+                <select id="filterAvailability">
+                    <option value="all">All</option>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                </select>
+            </label>
+
+            <button id="clearFilter" class="btn">Clear Filter</button>
+            <button id="logoutbtn" class="btn danger">Logout</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+        <h2>Add Fleet</h2>
+        <form id="add-fleet-form" autocomplete="off">
+            <label> Reg No of Vechicle *
+                <input type="text" id="regNo" placeholder="ABC-1234" required>
+            </label>
+            <label> Category *  
+                <select id="category" required>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="Auto">Auto</option>
+                    <option value="Car">Car</option>
+                    <option value="Truck">Truck</option>
+                    <option value="Bus">Bus</option>
+                </select>
+            </label>
+            <label> Driver Name *
+                <input type="text" id="driverName" placeholder="Driver Name" required>
+            </label>
+            <label class="inline">
+                <input type="checkbox" id="isAvailability" /> Available
+            </label>
+            <button id="addFleetBtn" class="btn primary" type="submit">Add Fleet</button>
+        </form>
+    </aside>
+        <main class="main-content">
+            <h1>Fleet List</h1>
+            <div id="cardsContainer" class="cards-grid"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 

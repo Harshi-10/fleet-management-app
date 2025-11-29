@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+    <head>            
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Fleet App - Login</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <main class="centered-container">
+            <div class=" card login-card">
+            <h1>Admin Login</h1>
+            <form id="login-form" autocomplete="off">
+                <label for="Email">Email:</label>
+                <input type="email" id="email" placeholder="admin1234@example.com" required>
+                
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="admin1234" required>
+                
+                <button type="submit">Login</button>
+            </form>
+            <p class="hint"><strong>Valid credentaials:</strong> admin@gmail.com / admin1234</p>
+        </div>
+        </main>
+        <script>
+            const VALID_EMAIL = "admin@gmail.com";
+            const VALID_PASSWORD = "admin1234";
+
+            document.getElementById("login-form").addEventListener("submit", function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value;
+                
+                if (email === VALID_EMAIL && password === VALID_PASSWORD) {
+                    alert("Login successful!");
+                    sessionStorage.setItem("fleetAppLoggedIn", "true");
+                    // Redirect to dashboard or another page
+                    window.location.href = "dashboard.html"; // Example redirect
+                } else {
+                    alert("Invalid email or password. Please try again.");
+                }
+            });
+            if (sessionStorage.getItem("fleetAppLoggedIn") === "true") {
+                window.location.href = "admin.html"; // Redirect if already logged in
+            }
+        </script>
+    </body>
+</html>
